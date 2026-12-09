@@ -31,5 +31,4 @@ jobs:
         uses: georglauterbach/linter@v0.6.4
         env:
           CONFIG_FILE_EDITORCONFIG_CHECKER: .github/linter/editorconfig_checker.json
-          CONFIG_FILE_SHELLCHECK: .github/linter/shellcheck.conf
           CONFIG_FILE_ZIZMOR: .github/linter/zizmor.yaml
