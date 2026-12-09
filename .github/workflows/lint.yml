@@ -23,13 +23,13 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Run Linter
-        uses: georglauterbach/linter@v0.5.0
-        with:
-          editorconfig_checker_config: .github/linter/editorconfig_checker.json
-          shellcheck_config: .github/linter/shellcheck.conf
-          zizmor_config: .github/linter/zizmor.yaml
+        uses: georglauterbach/linter@v0.6.4
+        env:
+          CONFIG_FILE_EDITORCONFIG_CHECKER: .github/linter/editorconfig_checker.json
+          CONFIG_FILE_SHELLCHECK: .github/linter/shellcheck.conf
+          CONFIG_FILE_ZIZMOR: .github/linter/zizmor.yaml
