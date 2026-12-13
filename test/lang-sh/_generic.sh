@@ -10,8 +10,7 @@ assert_success 'program exists'               test -s /usr/local/bin/shellcheck
 assert_success 'program is in PATH'           command -v shellcheck
 assert_success "ENV 'DCF_LANG_SH_DIR' is set" test -n "${DCF_LANG_SH_DIR:-}"
 
-assert_success "'shellcheck.conf' exists and is not empty" test -s "${DCF_LANG_SH_DIR}/shellcheck.conf"
-assert_success "'libbash' exists and is not empty"         test -s "${DCF_LANG_SH_DIR}/libbash"
+assert_success "'libbash' exists and is not empty" test -s "${DCF_LANG_SH_DIR}/libbash"
 
 # -----------------------------------------------
 # ----  Apply ShellCheck  -----------------------
@@ -86,10 +85,5 @@ rm -rf /${DIR}
 SCRIPT
 
 assert_failure 'SC2115: risky rm -rf pattern' shellcheck "${SC2115_SCRIPT}"
-
-# test 7: custom rcfile is usable
-
-assert_success 'shellcheck rcfile is usable' \
-  shellcheck --rcfile="${DCF_LANG_SH_DIR}/shellcheck.conf" "${CLEAN_SCRIPT}"
 
 finish

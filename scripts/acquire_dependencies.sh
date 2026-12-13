@@ -13,7 +13,7 @@ readonly ARCHITECTURE
 readonly HERMES_VERSION="${HERMES_VERSION:-18.0.0}"
 readonly HERMES_FILE=src/hermes/tools/hermes
 
-readonly SHELLCHECK_VERSION="${SHELLCHECK_VERSION:-0.11.0}"
+readonly SHELLCHECK_VERSION="${SHELLCHECK_VERSION:-0.12.0}"
 readonly SHELLCHECK_FILE=src/lang-sh/tools/shellcheck
 
 if [ -f "${HERMES_FILE}" ]; then

@@ -1,11 +1,10 @@
 #! /usr/bin/env bash
 
-# libbash 12.1.0 - a collection of useful functions for your Bash scripts
-#
-# Copyright (C) Georg Lauterbach
-# GitHub: https://github.com/georglauterbach/libbash
-#
-# ---
+# Copyright (c) 2024 - PRESENT Georg Lauterbach
+# MIT License
+# https://github.com/georglauterbach/libbash
+
+# A collection of useful functions for your Bash scripts
 #
 # `libbash` loads functions from modules with the following naming convention:
 # A function from the `utils` modules called `exit_checked` is loaded as
@@ -19,7 +18,6 @@
 # environment variables loaded by `libbash` by running `env | grep -i ^LIBBASH__`.
 
 # cSpell: ignore Georg Lauterbach
-
 # shellcheck disable=SC2329
 
 # Ensure this script is available as a whole (e.g., when downloaded)
@@ -39,18 +37,17 @@ function libbash::__main__() {
 
   # if SCRIPT is already set, save it so we can restore it later
   [[ -v SCRIPT ]] && __LIBBASH_SCRIPT_TMP=${SCRIPT}
-  SCRIPT='libbash init'
+  SCRIPT='libbash'
   LOG_LEVEL=${LOG_LEVEL:-info}
 
   LIBBASH__DIRECTORY=$(realpath -eL "$(dirname "${BASH_SOURCE[0]}")")
   LIBBASH__EXIT_IN_INTERACTIVE_MODE=${LIBBASH__EXIT_IN_INTERACTIVE_MODE:-false}
   LIBBASH__LOADED_MODULES=()
-  LIBBASH__VERSION=11.0.0
+  LIBBASH__VERSION=12.1.2
   LIBBASH__LOG__DATE_FORMAT_SPECIFIER=%Y-%m-%dT%H:%M:%S%:z
 
-  # ! export all variables here first, even if not
-  # ! all modules are sourced to satisfy shellcheck
-  # ! in applications that use `libbash`
+  # ! export all variables here first, even if not all modules are
+  # ! sourced to satisfy shellcheck in applications that use `libbash`
   export LIBBASH__DIRECTORY
   export LIBBASH__EXIT_IN_INTERACTIVE_MODE
   export LIBBASH__LOADED_MODULES
@@ -93,8 +90,8 @@ function libbash::__main__() {
   export -f libbash::log::log
 
   LIBBASH__IS_LOADED=true
+  libbash::log::log 'trace' "initialized libbash ${LIBBASH__VERSION}"
   libbash::__finish_loading__ 0
-  libbash::log::log 'trace' "Finished 'libbash ${LIBBASH__VERSION}' initialization"
 }
 
 # ### Cleanup
@@ -185,9 +182,9 @@ export -f libbash::debug::show_call_stack
 # errors even when the log module is not (or has not yet been)
 # loaded.
 function libbash::debug::show_error() {
-  printf "%s \e[91mERROR\e[0m %s: %s\n"                 \
+  printf "%s \e[91mERROR\e[0m %s: %s\n"                      \
     "$(date +"${LIBBASH__LOG__DATE_FORMAT_SPECIFIER}" || :)" \
-    "${SCRIPT:-$(basename "${0}")}"                     \
+    "${SCRIPT:-$(basename "${0}")}"                          \
     "${*}" >&2
 }
 export -f libbash::debug::show_error
@@ -213,7 +210,7 @@ function libbash::__load_module__::log() {
 
     # shellcheck disable=SC2059
     printf "%s ${!COLOR}%-5s${LIBBASH__LOG__COLOR_RESET} %s: %s\n" \
-      "$(date +"${LIBBASH__LOG__DATE_FORMAT_SPECIFIER}" || :)"          \
+      "$(date +"${LIBBASH__LOG__DATE_FORMAT_SPECIFIER}" || :)"     \
       "${LEVEL^^}"                                                 \
       "${SCRIPT:-$(basename "${0}")}"                              \
       "${*}"

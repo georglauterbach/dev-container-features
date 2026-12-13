@@ -1,7 +1,7 @@
 // cSpell: ignore timonwong
 {
   "id": "lang-sh",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "name": "Programming Language | Shell",
   "documentationURL": "https://github.com/georglauterbach/dev-container-features/tree/main/src/lang-sh",
   "description": "This Feature provides language support for Shell.",
@@ -34,22 +34,12 @@
         // disable the ShellCheck integration of 'mads-hartmann.bash-ide-vscode'
         // to not clash with 'timonwong.shellcheck'
         "bashIde.shellcheckPath": "",
-        // use file-relative path resolution for 'source' statements
-        "shellcheck.useWorkspaceRootAsCwd": false,
+        // disable the automatic version check
+        "shellcheck.disableVersionCheck": true,
         /// specify the ShellCheck binary that this Feature installs
         "shellcheck.executablePath": "/usr/local/bin/shellcheck",
-        // disable needlessly aggressive lints
-        "shellcheck.exclude": [
-          "2310", // functions invoked in `if` with `set -e`
-          "2312" // invoke command separately to avoid masking return values
-        ],
         // run ShellCheck when the editor is saved
-        "shellcheck.run": "onSave",
-        // supply custom arguments to make the most use of ShellCheck
-        "shellcheck.customArgs": [
-          "--rcfile=/usr/local/share/dev_containers/features/ghcr_io/georglauterbach/lang_sh/shellcheck.conf",
-          "--external-sources"
-        ]
+        "shellcheck.run": "onSave"
       }
     }
   }
