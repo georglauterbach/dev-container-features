@@ -8,7 +8,9 @@ ignoreWords:
   - cmrschwarz
   - codelldb
   - libbash
+  - redir # `curl` option used by `libbash`
   - timonwong
+  - tlsv # `curl` option used by `libbash`
   - tombi
   - vadimcn
   - zizmor
