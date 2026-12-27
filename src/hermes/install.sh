@@ -3,7 +3,8 @@
 set -e -u
 
 main() {
-  install -D -m 0755 tools/hermes /usr/local/bin/hermes
+  ARCHITECTURE="$(uname -m)"
+  install -D -m 0755 "tools/hermes-${ARCHITECTURE}" /usr/local/bin/hermes
 }
 
 main "${@}"

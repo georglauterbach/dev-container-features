@@ -2,7 +2,3 @@
 rules:
   unpinned-uses:
     disable: true
-
-  template-injection:
-    ignore:
-      - release.yml:57

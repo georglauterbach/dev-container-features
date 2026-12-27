@@ -19,6 +19,13 @@ assert_success "'libbash' exists and is not empty" test -s "${DCF_LANG_SH_DIR}/l
 TEST_WORK_DIR="$(mktemp -d)"
 readonly TEST_WORK_DIR
 
+# $1 :: ShellCheck code that must be reported
+# $2 :: script to check
+# shellcheck disable=SC2329
+shellcheck_reports() {
+  shellcheck --format=gcc "${2}" | grep -F "[${1}]"
+}
+
 # test 1: a clean script should pass shellcheck
 
 CLEAN_SCRIPT="${TEST_WORK_DIR}/clean.sh"
@@ -40,18 +47,17 @@ MY_VAR="hello world"
 echo $MY_VAR
 SCRIPT
 
-assert_failure 'SC2086: unquoted variable' shellcheck "${SC2086_SCRIPT}"
+assert_success 'SC2086: unquoted variable' shellcheck_reports SC2086 "${SC2086_SCRIPT}"
 
 # test 3: SC2046 - unquoted command substitution
 
 SC2046_SCRIPT="${TEST_WORK_DIR}/sc2046.sh"
 cat > "${SC2046_SCRIPT}" <<'SCRIPT'
 #!/bin/sh
-files=$(ls /tmp)
-cp $files /dest/
+cp $(ls /tmp) /dest/
 SCRIPT
 
-assert_failure 'SC2046: unquoted cmd subst' shellcheck "${SC2046_SCRIPT}"
+assert_success 'SC2046: unquoted cmd subst' shellcheck_reports SC2046 "${SC2046_SCRIPT}"
 
 # test 4: SC2164 - cd without error handling
 
@@ -62,7 +68,7 @@ cd /some/directory
 echo "arrived"
 SCRIPT
 
-assert_failure 'SC2164: cd without || exit' shellcheck "${SC2164_SCRIPT}"
+assert_success 'SC2164: cd without || exit' shellcheck_reports SC2164 "${SC2164_SCRIPT}"
 
 # test 5: SC2006 - backtick command substitution
 
@@ -73,7 +79,7 @@ DATE=`date`
 echo "${DATE}"
 SCRIPT
 
-assert_failure 'SC2006: backtick substitution' shellcheck "${SC2006_SCRIPT}"
+assert_success 'SC2006: backtick substitution' shellcheck_reports SC2006 "${SC2006_SCRIPT}"
 
 # test 6: SC2115 - rm -rf with unquoted variable in path
 
@@ -84,6 +90,6 @@ DIR=""
 rm -rf /${DIR}
 SCRIPT
 
-assert_failure 'SC2115: risky rm -rf pattern' shellcheck "${SC2115_SCRIPT}"
+assert_success 'SC2115: risky rm -rf pattern' shellcheck_reports SC2115 "${SC2115_SCRIPT}"
 
 finish
