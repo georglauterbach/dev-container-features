@@ -8,7 +8,7 @@ if [ ! -d .github ] || [ ! -d src ] || [ ! -d test ]; then
 fi
 
 # The checksums below belong to these versions; update them together.
-readonly HERMES_VERSION=18.1.0
+readonly HERMES_VERSION=19.0.0
 readonly SHELLCHECK_VERSION=0.12.0
 
 TMP_DIR="$(mktemp -d)"
@@ -47,8 +47,8 @@ acquire_shellcheck() {
 
 rm -r -f src/hermes/tools src/lang-sh/tools
 
-acquire_hermes x86_64  f46a7137cb82591c3dd3c72204bfc786db5a14057f4cce7f634d058d8c9eb63b
-acquire_hermes aarch64 999d1205c4b68618d38806e3c3799a2f24db08825c9e354d802f4f6c26a22b50
+acquire_hermes x86_64  016f83f63d1d209e50f01caece2dfa325e2990335dbafa4f8c91c9709d1d2c53
+acquire_hermes aarch64 2850f5bfe8b5e56382691a306f3e76cd5ea9ca139c777051c11da1fc51170ad1
 
 acquire_shellcheck x86_64  28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754
 acquire_shellcheck aarch64 ce1d8583a588c1065afc6808ee2d80746d463228323281e625300b3c5df35491
