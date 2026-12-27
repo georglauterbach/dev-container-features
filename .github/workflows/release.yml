@@ -22,7 +22,8 @@ permissions:
 jobs:
   test:
     name: Test
-    uses: ./.github/workflows/test.yml
+    # actionlint 1.7.12 rejects the `$/` syntax that zizmor asks for
+    uses: ./.github/workflows/test.yml # zizmor: ignore[self-repository]
 
   deployment:
     name: Deploy Features
