@@ -1,6 +1,6 @@
 {
   "id": "lang-rust",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "name": "Programming Language | Rust",
   "documentationURL": "https://github.com/georglauterbach/dev-container-features/tree/main/src/lang-rust",
   "description": "This Feature provides language support for Rust.",
@@ -71,8 +71,6 @@
         "rust-analyzer.checkOnSave": true,
         //   - disable diagnostics while typing
         "rust-analyzer.diagnostics.enable": false,
-        //   - enable stylistic lists
-        "rust-analyzer.diagnostics.styleLints.enable": true,
         //   - use rustc error codes
         "rust-analyzer.diagnostics.useRustcErrorCode": true,
         //   - restart the language server

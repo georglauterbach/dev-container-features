@@ -17,6 +17,11 @@ if command -v rustup >/dev/null; then
       test -s /usr/share/bash-completion/completions/rustup
     assert_success 'shell completions for cargo exist'  \
       test -s /usr/share/bash-completion/completions/cargo
+  else
+    assert_failure 'shell completions for rustup should not exist' \
+      test -e /usr/share/bash-completion/completions/rustup
+    assert_failure 'shell completions for cargo should not exist' \
+      test -e /usr/share/bash-completion/completions/cargo
   fi
 
   if ${RUSTUP_DISABLE_AUTO_SELF_UPDATE}; then

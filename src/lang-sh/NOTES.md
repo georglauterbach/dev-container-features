@@ -22,5 +22,5 @@ binary_next_line   = true
 switch_case_indent = true
 space_redirects    = false
 keep_padding       = false
-function_next_line = true
+function_next_line = false
 ```

@@ -43,7 +43,7 @@ function libbash::__main__() {
   LIBBASH__DIRECTORY=$(realpath -eL "$(dirname "${BASH_SOURCE[0]}")")
   LIBBASH__EXIT_IN_INTERACTIVE_MODE=${LIBBASH__EXIT_IN_INTERACTIVE_MODE:-false}
   LIBBASH__LOADED_MODULES=()
-  LIBBASH__VERSION=12.1.2
+  LIBBASH__VERSION=12.2.0
   LIBBASH__LOG__DATE_FORMAT_SPECIFIER=%Y-%m-%dT%H:%M:%S%:z
 
   # ! export all variables here first, even if not all modules are
@@ -65,19 +65,19 @@ function libbash::__main__() {
     MODULE_LOAD_FUNCTION=libbash::__load_module__::${MODULE}
 
     if [[ ${LIBBASH__LOADED_MODULES[*]} =~ ${MODULE} ]]; then
-      libbash::debug::show_error "module '${MODULE}' loaded more than once"
+      libbash::debug::show_error "Module '${MODULE}' loaded more than once"
       libbash::__finish_loading__ --clean
       return 2
     fi
 
     if [[ $(type -t "${MODULE_LOAD_FUNCTION}") != 'function' ]]; then
-      libbash::debug::show_error "module '${MODULE}' does not exist"
+      libbash::debug::show_error "Module '${MODULE}' does not exist"
       libbash::__finish_loading__ --clean
       return 3
     fi
 
     if ! "${MODULE_LOAD_FUNCTION}"; then
-      libbash::debug::show_error "module '${MODULE}' failed to load"
+      libbash::debug::show_error "Module '${MODULE}' failed to load"
       libbash::__finish_loading__ --clean
       return 4
     fi
@@ -142,7 +142,9 @@ function libbash::__finish_loading__() {
 # Shows some debug information that `libbash` has collected.
 function libbash::debug::print_libbash_debug_information() {
   if ! ${LIBBASH__LOG__IS_LOADED:-false}; then
-    libbash::debug::show_error "Debug functionality requires the log module to be loaded and 'LOG_LEVEL' set to 'debug' or 'trace'"
+    libbash::debug::show_error \
+      'Debug functionality requires the log module to be loaded' \
+      "and 'LOG_LEVEL' set to 'debug' or 'trace'"
     return 1
   fi
 
@@ -186,6 +188,7 @@ function libbash::debug::show_error() {
     "$(date +"${LIBBASH__LOG__DATE_FORMAT_SPECIFIER}" || :)" \
     "${SCRIPT:-$(basename "${0}")}"                          \
     "${*}" >&2
+  libbash::debug::show_call_stack 2
 }
 export -f libbash::debug::show_error
 
@@ -491,18 +494,18 @@ function libbash::__load_module__::utils() {
   function libbash::utils::escape() {
     [[ ${2} =~ .*\\.* ]] && {
       libbash::debug::show_error \
-        "Escape character is not allowed to be or contain a backslash"\
+        "Escape character is not allowed to be or contain a backslash" \
         "(use 'libbash::utils::escape_backslash')"
       return 1
     }
 
     libbash::utils::parameter_is_not_empty "${1}" || {
-      libbash::debug::show_error 'No string to be libbash::utils::escaped provided'
+      libbash::debug::show_error 'A string to escape is required'
       return 1
     }
 
     libbash::utils::parameter_is_not_empty "${2}" || {
-      libbash::debug::show_error 'No libbash::utils::escape character(s) provided'
+      libbash::debug::show_error 'Escape character(s) required'
       return 1
     }
 
@@ -549,13 +552,13 @@ function libbash::__load_module__::utils() {
     shift 1
 
     if [[ ! ${CODE} =~ ^[0-9]+$ ]]; then
-      libbash::debug::show_error "'libbash::utils::exit_failure' was called with non-number exit code"
+      libbash::debug::show_error "Called 'libbash::utils::exit_failure' with non-number exit code"
       libbash::debug::show_call_stack
       exit 1
     fi
 
-    if [[ ${CODE} -eq 0 ]] || [[ ${CODE} -ge 127 ]]; then
-      libbash::debug::show_error "'libbash::utils::exit_failure' was called with exit code 0 or >127"
+    if [[ ${CODE} -eq 0 ]] || [[ ${CODE} -gt 127 ]]; then
+      libbash::debug::show_error "Called 'libbash::utils::exit_failure' with exit code 0 or >127"
       libbash::debug::show_call_stack
       exit 1
     fi
@@ -586,13 +589,13 @@ function libbash::__load_module__::utils() {
   # $1 :: message (optional, default='')
   function libbash::utils::return_failure() {
     if [[ ! ${1:-1} =~ ^[0-9]+$ ]]; then
-      libbash::debug::show_error "'libbash::utils::return_failure' was called with non-number exit code"
+      libbash::debug::show_error "Called 'libbash::utils::return_failure' with non-number exit code"
       libbash::debug::show_call_stack
       exit 1
     fi
 
-    if [[ ${1:-1} -eq 0 ]] || [[ ${1:-1} -ge 128 ]]; then
-      libbash::debug::show_error "'libbash::utils::return_failure' was called with exit code 0 or >127"
+    if [[ ${1:-1} -eq 0 ]] || [[ ${1:-1} -gt 127 ]]; then
+      libbash::debug::show_error "Called 'libbash::utils::return_failure' with exit code 0 or >127"
       libbash::debug::show_call_stack
       exit 1
     fi
@@ -676,12 +679,12 @@ function libbash::__load_module__::utils() {
   # $2 :: variable name to store the result in
   function libbash::utils::ask_question() {
     libbash::utils::parameter_is_not_empty "${1}" || {
-      libbash::debug::show_error 'No question provided'
+      libbash::debug::show_error 'Question required'
       return 1
     }
 
     libbash::utils::parameter_is_not_empty "${2}" || {
-      libbash::debug::show_error 'No variable to store result in provided'
+      libbash::debug::show_error 'Variable to store result in required'
       return 1
     }
 
@@ -706,7 +709,7 @@ function libbash::__load_module__::utils() {
   # $2 :: default (optional, default=no)
   function libbash::utils::ask_yes_no_question() {
     libbash::utils::parameter_is_not_empty "${1}" || {
-      libbash::debug::show_error 'No question provided'
+      libbash::debug::show_error 'Question required'
       return 1
     }
 
@@ -743,7 +746,7 @@ function libbash::__load_module__::utils() {
   # $1 :: executable to check
   function libbash::utils::is_in_path() {
     libbash::utils::parameter_is_not_empty "${1}" || {
-      libbash::debug::show_error 'No name for an executable provided'
+      libbash::debug::show_error 'Executable name required'
       return 1
     }
 
@@ -776,7 +779,7 @@ function libbash::__load_module__::utils() {
   # $1 :: directory to check
   function libbash::utils::dir_is_empty() {
     libbash::utils::parameter_is_not_empty "${1}" || {
-      libbash::debug::show_error 'No name for an executable provided'
+      libbash::debug::show_error 'Directory name required'
       return 1
     }
 
@@ -812,6 +815,108 @@ function libbash::__load_module__::utils() {
     [[ ${__VAR,,} =~ ^(true|y(es)?)$ ]]
   }
   export -f libbash::utils::value_is_true
+
+  # ### Use 'curl' But With Best-Practice Flags
+  #
+  # This function runs 'curl' and ensures 'curl' uses
+  # a secure connection and does not clutter the
+  # output.
+  #
+  # #### Arguments
+  #
+  # $1     :: URI
+  # ${@:1} :: more flags for 'curl' (optional)
+  function libbash::utils::web::curl() {
+    libbash::utils::parameter_is_not_empty "${1}" || {
+      libbash::debug::show_error 'URI required'
+      return 1
+    }
+
+    local uri=${1}
+    shift 1
+
+    if ! libbash::utils::is_in_path curl; then
+      libbash::debug::show_error "'curl' not available"
+      return 1
+    fi
+
+    curl \
+      --proto '=https' \
+      --proto-redir '=https' \
+      --tlsv1.3 \
+      --silent \
+      --show-error \
+      --location \
+      --connect-timeout 30 \
+      --fail \
+      "${@}" "${uri}"
+  }
+
+  # ### Use 'wget' But With Best-Practice Flags
+  #
+  # This function runs 'wget' and ensures 'wget' uses
+  # a secure connection and does not clutter the
+  # output.
+  #
+  # #### Arguments
+  #
+  # $1     :: URI
+  # ${@:1} :: more flags for 'wget' (optional)
+  function libbash::utils::web::wget() {
+    libbash::utils::parameter_is_not_empty "${1}" || {
+      libbash::debug::show_error 'URI required'
+      return 1
+    }
+
+    local uri=${1}
+    shift 1
+
+    if ! libbash::utils::is_in_path wget; then
+      libbash::debug::show_error "'wget' not available"
+      return 1
+    fi
+
+    wget \
+      --https-only \
+      --secure-protocol=TLSv1_3 \
+      --no-cookies \
+      --quiet \
+      "${@}" "${uri}"
+  }
+
+  # ### Download a File
+  #
+  # Download a file with 'wget' (preferred) or
+  # 'curl' (fallback) using proper and secure
+  # command options.
+  #
+  # #### Arguments
+  #
+  # $1     :: download output (use '-' for stdout)
+  # $2     :: URI
+  # ${@:2} :: more flags passed to the download command (optional)
+  function libbash::utils::web::download() {
+    libbash::utils::parameter_is_not_empty "${1}" || {
+      libbash::debug::show_error 'URI required'
+      return 1
+    }
+
+    local download_file=${1}
+    shift 1
+
+    if libbash::utils::is_in_path wget; then
+      libbash::utils::web::wget "${@}" --output-document="${download_file}"
+    elif libbash::utils::is_in_path curl; then
+      if [[ ${download_file} == - ]]; then
+        libbash::utils::web::curl "${@}"
+      else
+        libbash::utils::web::curl "${@}" --output "${download_file}"
+      fi
+    else
+      libbash::debug::show_error "Could not locate 'wget' or 'curl' for download"
+      return 1
+    fi
+  }
 }
 
 libbash::__main__ "${@}"

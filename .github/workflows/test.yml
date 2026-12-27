@@ -4,20 +4,25 @@ run-name: Test
 
 on: # yamllint disable-line rule:truthy
   workflow_dispatch:
+  workflow_call: # used by the release workflow
   pull_request:
     paths:
       - src/**
       - test/**
-      - .github/workflows
+      - .github/workflows/**
+      - scripts/**
   push:
     branches: [ main ]
+    # changes in `src/` are tested by the release workflow
     paths:
-      - src/**
       - test/**
-      - .github/workflows
+      - .github/workflows/**
+      - scripts/**
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # `github.workflow` is the name of the caller when called by another workflow;
+  # the prefix prevents a clash with the caller's group
+  group: test-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 defaults:

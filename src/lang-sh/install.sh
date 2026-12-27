@@ -6,7 +6,9 @@ readonly DCF_LANG_SH_DIR="${DCF_LANG_SH_DIR:?}"
 
 main() {
   install -D -m 0644 libraries/libbash "${DCF_LANG_SH_DIR}/libbash"
-  install -D -m 0755 tools/shellcheck /usr/local/bin/shellcheck
+
+  ARCHITECTURE="$(uname -m)"
+  install -D -m 0755 "tools/shellcheck-${ARCHITECTURE}" /usr/local/bin/shellcheck
 }
 
 main "${@}"
