@@ -1,2 +1,22 @@
 ---
-ignoreWords: []
+ignorePaths:
+  - src/lang-rust/scripts/lldb_prettifier.py.txt # vendored
+
+ignoreWords:
+  # names
+  - charliermarsh
+  - cmrschwarz
+  - codelldb
+  - libbash
+  - redir # `curl` option used by `libbash`
+  - timonwong
+  - tlsv # `curl` option used by `libbash`
+  - tombi
+  - vadimcn
+  - zizmor
+
+  # Rust
+  - clippy
+  - lldb
+  - rustc
+  - rustup
